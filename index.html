@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Zoomaroo Fleet Health</title><style>:root{color-scheme:light;--color-fg:#1b1f2a;--color-fg-muted:#5f6675;--color-bg:#f7f7f4;--color-panel:#fff;--color-border-line:#e0e1e6;--color-ok:#1e6b3a;--color-warn:#a15c00;--color-bad:#b3261e;--cds-radius:8px;--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--cds-chart-muted:#c4c6cc;--cds-chart-grid:#ececf0;--cds-text-secondary:#5f6675;--cds-surface-popover:#fff;--cds-border:#cfd1d8;--cds-shadow-popover:0 4px 14px rgb(0 0 0/.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);line-height:1.4}main{max-width:1240px;margin:0 auto;padding:20px}
+.zf-per button{display:flex;flex-direction:column;align-items:stretch}
+.dash-select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;color:inherit}@media(max-width:640px){main{padding:12px}}</style></head><body><main>
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.zf{display:flex;flex-direction:column;gap:24px;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.zf h1,.zf h2,.zf h3,.zf p{margin:0}
+.zf h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.zf-mut{color:var(--color-fg-muted)}
+.zf-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin-top:3px!important;line-height:1.45}
+.zf-hero{border-radius:14px;overflow:hidden;border:1px solid var(--color-border-line)}
+.zf-mast{background:#fff;color:#293981;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 26px}
+.zf-mast img{display:block;width:min(210px,54vw);height:auto}
+.zf-seg{display:inline-flex;border:1px solid #c6cce6;border-radius:99px;padding:3px;background:#f3f5fc}
+.zf-seg button{font:inherit;font-size:var(--cds-font-size-body);font-weight:600;border:0;background:none;color:#293981;padding:6px 15px;border-radius:99px;cursor:pointer}
+.zf-seg button[aria-pressed=true]{background:#293981;color:#fff}
+.zf button:focus-visible{outline:3px solid #28a9e0;outline-offset:2px}
+.zf-hop{display:flex;height:5px}.zf-hop i{flex:1}.zf-hop i:nth-child(1){background:#ef6729}.zf-hop i:nth-child(2){background:#fad20c}.zf-hop i:nth-child(3){background:#a1cb3a}.zf-hop i:nth-child(4){background:#28a9e0}
+.zf-band{background:#293981;color:#fff;padding:24px 26px 22px}
+.zf .zf-band h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.zf-band>p{color:#d3daf5;margin-top:6px;line-height:1.5}
+.zf-per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.zf-per button{font:inherit;text-align:left;color:#fff;background:#334493;border:2px solid transparent;border-radius:12px;padding:15px 17px 14px;cursor:pointer;min-width:0}
+.zf-per button[aria-pressed=true]{background:#fff;color:#1b2559;border-color:#fad20c}
+.zf-pn{display:flex;justify-content:space-between;gap:8px;font-size:var(--cds-font-size-body);font-weight:600}
+.zf-pn span{font-weight:400;opacity:.8}
+.zf-pv{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:8px 0 10px}
+.zf-pv b{font-size:38px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zf-pv span{font-size:var(--cds-font-size-caption);opacity:.85}
+.zf-pk{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:var(--cds-font-size-caption);border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:9px}
+.zf-pk b{font-variant-numeric:tabular-nums;text-align:right}
+.zf-alert{border-radius:12px;padding:13px 18px;background:var(--color-bad);color:#fff;line-height:1.45}
+.zf-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:20px 22px;min-width:0}
+.zf-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.zf-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px 34px;margin-top:16px}
+.zf-three h3{font-size:var(--cds-font-size-body);font-weight:700;padding-bottom:7px;border-bottom:2px solid var(--color-fg)}
+.zf-three h3+p{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:7px 0 3px;line-height:1.4}
+.zf-li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;font:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid var(--color-border-line);padding:8px 0;cursor:pointer}
+.zf-li:hover b:first-child{text-decoration:underline}
+.zf-li b{font-size:var(--cds-font-size-body);font-weight:600}
+.zf-li b+b{font-variant-numeric:tabular-nums;text-align:right}
+.zf-li span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.zf-li span+span{text-align:right}
+.zf-new{color:#c2410c!important;font-weight:600}
+.zf-own{display:flex;flex-wrap:wrap;gap:8px}
+.zf-own button{font:inherit;font-size:var(--cds-font-size-body);cursor:pointer;color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:99px;padding:6px 14px}
+.zf-own button b{font-variant-numeric:tabular-nums;margin-left:6px}
+.zf-own button[aria-pressed=true]{background:#293981;border-color:#293981;color:#fff}
+.zf-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.zf-ctl input{font:inherit;font-size:var(--cds-font-size-body);padding:6px 11px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);width:170px;min-width:0}
+.zf-tall{max-height:500px;overflow:auto}
+.zf table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.zf th{text-align:left;font-weight:600;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:8px 10px;border-bottom:1px solid var(--color-border-line);background:var(--color-panel);position:sticky;top:0;white-space:nowrap}
+.zf td{padding:9px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.zf th:first-child,.zf td:first-child{padding-left:0}
+.zf .zf-num{text-align:right;font-variant-numeric:tabular-nums}.zf .zf-nw{white-space:nowrap}.zf .zf-w{min-width:170px}
+.zf-pill{display:inline-block;white-space:nowrap;font-size:var(--cds-font-size-caption);font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.zf-red{color:var(--color-bad)}.zf-amb{color:var(--color-warn)}.zf-grn{color:var(--color-ok)}
+.zf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.zf-chart{position:relative;min-height:230px;margin-top:14px}
+.zf-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.zf-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.zf-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:10px}
+.zf-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.zf-notes{font-size:var(--cds-font-size-body);color:var(--color-fg-muted)}.zf-notes li{margin:5px 0;line-height:1.5}
+#actions{container-type:inline-size}
+@container (max-width:620px){.zf-act thead{display:none}.zf-act,.zf-act tbody{display:block}.zf-act tr{display:flex;flex-wrap:wrap;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--color-border-line)}.zf-act td{border:0;padding:0}.zf-act td:nth-child(n+5){flex:1 0 100%}.zf-act td:nth-child(6){font-weight:600}}
+@media (max-width:640px){.zf-mast,.zf-band{padding-left:18px;padding-right:18px}.zf-per{grid-template-columns:1fr}.zf-card{padding:17px 16px}}
+@media print{.zf-tall{max-height:none}.zf-hero *,.zf-alert{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<div class="zf">
+<header class="zf-hero" id="top">
+<div class="zf-mast"><img src="zoomaroo.png" alt="Zoomaroo" width="470" height="193">
+<div class="zf-seg" role="group" aria-label="Country"><button type="button" data-ctry="" aria-pressed="true">US and Canada</button><button type="button" data-ctry="US" aria-pressed="false">US</button><button type="button" data-ctry="Canada" aria-pressed="false">Canada</button></div></div>
+<div class="zf-hop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="zf-band"><h1 id="title">Fleet health</h1><p>Through Saturday, December 26, 2026. Pick a period for the numbers, the signal and the charts. <span data-draw="flag" data-source="notes"></span></p>
+<div class="zf-per" id="kpis" data-embeddable data-draw="periods" data-source="daily nayax actions"></div></div>
+</header>
+
+<section class="zf-alert" hidden id="safety" data-zf="safety"><p><b>Safety first.</b> <span data-draw="safename">—</span>. <span data-draw="safedo">—</span>.</p></section>
+
+<section class="zf-card" id="signal" data-embeddable data-source="signals"><h2>Signal, <span data-draw="pname">—</span></h2><p class="zf-sub">Three ways a system tells you it needs attention. Orange means it isn't on the action list, or it's marked back up and still shows here.</p>
+<div class="zf-three">
+<div><h3>Not selling</h3><p>No KIOSK sale in the last 72 hours, but sold earlier in December. Same list for every period.</p><div data-draw="lsilent"></div></div>
+<div><h3>Falling behind</h3><p data-draw="fallnote">—</p><div data-draw="lfall"></div></div>
+<div><h3>Losing customers</h3><p>Share of checkouts canceled is at least 1.4 times the fleet's own. Very quiet systems are left out.</p><div data-draw="lcancel"></div></div>
+</div></section>
+
+<section class="zf-card" id="actions" data-embeddable>
+<div class="zf-head"><div><h2 id="actions-title">Who needs to act</h2><p class="zf-sub">Where things stood on December 27, whichever period you pick. Not cross referenced against open KIOSK work items.</p></div>
+<div class="zf-own" data-draw="owners" data-source="actions" role="group" aria-label="Owner"></div></div>
+<div><table class="zf-act" data-source="actions" data-row-key="id"><thead><tr><th data-field="status">Status</th><th data-field="system">System</th><th data-field="serial">Serial</th><th data-field="owner">Owner</th><th data-field="what_we_see">What we see</th><th data-field="what_is_needed">What's needed</th></tr></thead><tbody data-draw="arows"></tbody></table></div>
+</section>
+
+<section class="zf-two">
+<div class="zf-card" id="chart-days" data-embeddable><h2>Rentals by day</h2><p class="zf-sub">KIOSK. The period you picked is in blue.</p><div class="zf-chart" data-draw="cdays" data-source="daily"></div></div>
+<div class="zf-card" id="chart-cards" data-embeddable><h2>What happened to each card</h2><p class="zf-sub">Nayax, for the period you picked.</p><div class="zf-chart" data-draw="ccards" data-source="nayax"></div>
+<div class="zf-leg"><span><i data-zfc="0"></i>Charged</span><span><i data-zfc="1"></i>Canceled by the machine</span><span><i data-zfc="2"></i>Declined</span><span><i data-zfc="3"></i>Other</span></div></div>
+</section>
+
+<section class="zf-card" id="systems" data-embeddable>
+<div class="zf-head"><div><h2 id="systems-title">Every system</h2><p class="zf-sub"><span data-draw="scount">—</span></p></div>
+<div class="zf-ctl"><input type="search" placeholder="Name or serial" aria-label="Search systems" data-zf="q"><select class="dash-select" aria-label="Sort" data-zf="sort"><option value="sales">Most rentals</option><option value="gap">Furthest behind</option><option value="rate">Highest cancel rate</option></select></div></div>
+<div class="zf-tall"><table data-source="signals"><thead><tr><th>System</th><th>Serial</th><th>Country</th><th class="zf-num">Rentals</th><th class="zf-num">Change</th><th class="zf-num">Cancel rate</th><th class="zf-num">Last sale</th></tr></thead><tbody data-draw="srows"></tbody></table></div>
+</section>
+
+<details class="zf-notes" id="notes"><summary>How these numbers work</summary><ul>
+<li>December runs from the 1st to the 26th. Last 7 days is December 20 to 26. Last 72 hours is December 24 to 26, and most malls were closed on the 25th.</li>
+<li>Changes use open days only. For the last 7 days and 72 hours, December 25 is left out, and so is the matching Friday a week earlier, December 18. Last 72 hours compares December 24 and 26 with December 17 and 19.</li>
+<li>December has no earlier month loaded. By system, its change compares December 14 to 26 with December 1 to 13, leaving out December 25 and December 11.</li>
+<li>Cancel rate is every canceled checkout divided by canceled checkouts plus rentals. It includes walkaways, timeouts and canceled stroller swaps.</li>
+<li>Cards charged is the share of card attempts at the Nayax reader that ended in a charge.</li>
+<li>Falling behind looks at the whole mall, so one kiosk picking up another's customers doesn't count. A mall shows up only when its rentals fell, it's at least 20% below what the fleet's own trend would give it and the gap is bigger than normal ups and downs usually explain. Treat it as worth a look, not proof.</li>
+</ul><ul data-draw="notes" data-source="notes"></ul></details>
+</div>
+</main>
+<script src="d3.min.js"></script><script src="runtime.js"></script>
+<script>
+const P=[{k:'m',name:'December',dates:'Dec 1 to 26',a:1,b:26},{k:'w',name:'Last 7 days',dates:'Dec 20 to 26',a:20,b:26,before:[13,14,15,16,17,19],vs:'vs the week before'},{k:'h',name:'Last 72 hours',dates:'Dec 24 to 26',a:24,b:26,before:[17,19],vs:'vs the week before'}];
+dash.calc('signals',{title:'Each system by period',description:'Rentals, change, cancel rate and last sale for each system in December, the last 7 days and the last 72 hours.',inputs:['daily'],fn:(daily)=>{
+ const z=(i)=>String(i).padStart(2,'0'),sum=(r,p,a,b)=>{let t=0;for(let i=a;i<=b;i++)t+= +r[p+z(i)];return t};
+ const at=(r,p,D)=>D.reduce((t,i)=>t+ +r[p+z(i)],0),R=(a,b,x)=>Array.from({length:b-a+1},(_,i)=>a+i).filter((i)=>i!==x),out=[];
+ const W=[['m',1,26,R(14,26,25),R(1,13,11)],['w',20,26,R(20,26,25),R(13,19,18)],['h',24,26,[24,26],[17,19]]];
+ W.forEach(([k,a,b,N,B])=>daily.forEach((r)=>{const sales=sum(r,'s',a,b),canceled=sum(r,'c',a,b),now=at(r,'s',N),before=at(r,'s',B);let last=0,first=99;for(let i=26;i>0;i--)if(+r['s'+z(i)]){first=i;if(!last)last=i}const like=first<=Math.max(...B)?1:0;
+  out.push({period:k,mall:r.mall,system:r.system,serial:r.serial,country:r.country,sales,canceled,rate:sales+canceled?canceled/(sales+canceled):null,now,before,like,change:before&&like?now/before-1:null,month:sum(r,'s',1,26),last})}));return out}});
+const F={p:'h',ctry:'',owner:'',q:'',sort:'sales'};
+const n=d3.format(','),z=(i)=>String(i).padStart(2,'0'),per=()=>P.find((p)=>p.k===F.p),sg=(v)=>Math.round(100*Math.abs(v))?(v<0?'−':'+')+Math.round(100*Math.abs(v))+'%':'even',p0=(v)=>v==null?'n/a':Math.round(100*v)+'%';
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rows=(id)=>{const g=dash.data(id);return g.status==='ok'?g.data.filter((r)=>!F.ctry||r.country===F.ctry):[]};
+const acts=()=>rows('actions'),need=(r)=>!['Watch','Back up'].includes(r.status);
+const S=()=>rows('signals').filter((r)=>r.period===F.p);
+const clr=()=>{F.q='';document.querySelectorAll('[data-zf=q]').forEach((e)=>{e.value=''})};
+const redo=()=>['periods','pname','lsilent','lfall','fallnote','lcancel','owners','arows','cdays','ccards','srows','scount','safename','safedo'].forEach((d)=>dash.draw(d));
+const quiet=(R)=>R.filter((r)=>r.month&&r.last<24&&tag(r.serial)!=='Back up'),like=(R)=>R.filter((r)=>r.like),chg=(R)=>d3.sum(like(R),(r)=>r.now)/d3.sum(like(R),(r)=>r.before),near=(v,w)=>Math.abs(v-1)<.03?'about even with the week before':sg(v-1)+' '+w;
+const card=(a,b)=>{const R=rows('nayax').filter((r)=>{const i=+r.date.slice(8);return i>=a&&i<=b});return['charged','machine','declined','other'].map((k)=>d3.sum(R,(r)=>+r[k]))};
+dash.draw('periods',(el)=>{const all=rows('signals');if(!all.length){el.replaceChildren();return}
+ el.replaceChildren(...P.map((p)=>{const R=all.filter((r)=>r.period===p.k),s=d3.sum(R,(r)=>r.sales),c=d3.sum(R,(r)=>r.canceled),k=card(p.a,p.b);
+  const b=E('button');b.type='button';b.setAttribute('aria-pressed',String(F.p===p.k));const h=E('div','zf-pn',p.name);h.append(E('span','',p.dates));
+  const v=E('div','zf-pv');v.append(E('b','',n(s)));v.append(E('span','',p.vs?'rentals, '+near(chg(R),p.vs):'rentals, '+n(Math.round(s/26))+' a day'));
+  const g=E('div','zf-pk');[['Checkouts canceled',p0(c/(c+s))],['Cards charged',p0(k[0]/d3.sum(k))],['Cards canceled by the machine',n(k[1])],['Not selling now',n(quiet(R).length)]].forEach(([l,x])=>g.append(E('span','',l),E('b','',x)));
+  b.append(h,v,g);b.onclick=()=>{F.p=p.k;clr();redo()};return b}))});
+dash.draw('pname',(el)=>{el.textContent=per().name.toLowerCase().replace('december','December')});
+const safe=()=>acts().filter((r)=>r.status==='Safety'),lc=(s)=>s.charAt(0).toLowerCase()+s.slice(1);
+dash.draw('safename',(el)=>{const r=safe()[0];el.textContent=r?r.system+' ('+r.serial+') was '+lc(r.what_we_see):'—'});
+dash.draw('safedo',(el)=>{const r=safe()[0];el.textContent=r?r.owner+', '+lc(r.what_is_needed):'—'});
+const hideSafe=()=>{const g=dash.data('actions');document.querySelectorAll('[data-zf=safety]').forEach((e)=>{e.hidden=g.status!=='ok'||!safe().length});dash.draw('safename');dash.draw('safedo')};dash.onData(hideSafe);
+const RANK={Safety:0,'Fix first':1,Down:2,'Went quiet':3,Money:4,Watch:5,'Back up':6};
+const tag=(s)=>{const A=acts().filter((r)=>r.serial===s).sort((a,b)=>RANK[a.status]-RANK[b.status])[0];return A?A.status:null};
+const find=(r)=>{F.q=r.q||r.serial;document.querySelectorAll('[data-zf=q]').forEach((e)=>{e.value=F.q});dash.draw('srows');dash.draw('scount');document.querySelectorAll('#systems').forEach((e)=>e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: no-preference)').matches?'smooth':'auto'}))};
+const list=(name,pick,big,small,none)=>dash.draw(name,(el)=>{const g=dash.data('signals');if(g.status!=='ok'){el.replaceChildren();return}const R0=pick(S()),R=R0.slice(0,8);
+ if(!R.length){el.replaceChildren(E('p','zf-sub',typeof none==='function'?none():none));return}
+ el.replaceChildren(...R.map((r)=>{const b=E('button','zf-li');b.type='button';const t=(r.serials||[r.serial]).map(tag).filter(Boolean).sort((a,b)=>RANK[a]-RANK[b])[0];const odd=!t||(t==='Back up');b.append(E('b','',r.system),E('b','',big(r)),E('span',odd?'zf-new':'',r.serial+' · '+(!t?'Not on list':odd?'Marked back up, check it':t)),E('span','',small(r)));b.onclick=()=>find(r);return b}));if(R0.length>8)el.append(E('p','zf-sub','And '+(R0.length-8)+' more'))});
+const ratio=()=>chg(S()),behind=(r,k)=>r.now-r.before*k;
+const ld=(i)=>i?'Dec '+i:'None in Dec';
+list('lsilent',(R)=>quiet(R).sort((a,b)=>b.month-a.month),(r)=>ld(r.last),(r)=>n(r.month)+' in Dec','Every system has sold something in the last 72 hours.');
+const malls=(R)=>d3.rollups(R,(v)=>({mall:v[0].mall,serials:v.map((r)=>r.serial),serial:v.length>1?v.length+' systems':v[0].serial,q:v.length>1?v[0].mall:v[0].serial,now:d3.sum(v,(r)=>r.now),before:d3.sum(v,(r)=>r.before)}),(r)=>r.mall+'|'+r.country).map((x)=>({...x[1],system:x[1].mall}));
+list('lfall',(R)=>{const k=ratio();return malls(like(R)).filter((r)=>{const e=r.before*k;return e>=15&&r.now<.95*r.before&&r.now<.8*e&&(e-r.now)/Math.sqrt(e*(1+k))>=2}).sort((a,b)=>behind(a,k)-behind(b,k))},(r)=>sg(r.now/r.before-1),(r)=>n(r.before)+' to '+n(r.now),'No mall is clearly behind the rest.');
+list('lcancel',(R)=>{const m={m:150,w:60,h:20}[F.p];const c=d3.sum(R,(r)=>r.canceled),avg=c/(c+d3.sum(R,(r)=>r.sales));return R.filter((r)=>r.sales+r.canceled>=m&&r.rate>=1.4*avg).sort((a,b)=>b.rate-a.rate).slice(0,8)},(r)=>p0(r.rate),(r)=>n(r.canceled)+' of '+n(r.sales+r.canceled),'Nothing stands out.');
+dash.draw('flag',(el)=>{const g=dash.data('notes');el.textContent=g.status==='ok'?g.data.filter((r)=>r.kind==='flag').map((r)=>r.note).join(' '):''});
+dash.draw('notes',(el)=>{const g=dash.data('notes');el.replaceChildren(...(g.status==='ok'?g.data.filter((r)=>r.kind==='note'):[]).map((r)=>E('li','',r.note)))});
+dash.draw('fallnote',(el)=>{if(dash.data('signals').status!=='ok'){el.textContent='—';return}el.textContent='By mall, open days only, against '+(F.p==='m'?'the first half of December':'the same days a week earlier')+'. Whole fleet '+(sg(ratio()-1)==='even'?'about even':sg(ratio()-1))+'.'});
+dash.draw('owners',(el)=>{const A=acts(),B=A.filter(need);if(!A.length){el.replaceChildren();return}
+ el.replaceChildren(...[['','Needs action',B.length],...[...new Set(B.map((r)=>r.owner))].map((o)=>[o,o,B.filter((r)=>r.owner===o).length]),['*','Everything',A.length]].map(([v,l,c])=>{const b=E('button','',l);b.type='button';b.setAttribute('aria-pressed',String(F.owner===v));b.append(E('b','',c));b.onclick=()=>{F.owner=v;dash.draw('owners');dash.draw('arows')};return b}))});
+const TONE={Safety:'zf-red','Fix first':'zf-red',Down:'zf-red','Went quiet':'zf-amb',Money:'zf-amb',Watch:'zf-mut','Back up':'zf-grn'};
+const msg=(src,cols,empty)=>{const g=dash.data(src),tr=E('tr'),td=E('td','zf-mut',g.status==='error'?"This list didn't load.":g.status==='ok'?empty:'Loading');td.colSpan=cols;tr.append(td);return tr};
+dash.draw('arows',(tb)=>{const R=acts().filter((r)=>F.owner==='*'||(need(r)&&(!F.owner||r.owner===F.owner)));if(!R.length)return tb.replaceChildren(msg('actions',6,'Nothing for this choice.'));
+ tb.replaceChildren(...R.map((r)=>{const tr=E('tr');tr.dataset.key=r.id;const s=E('td');s.append(E('span','zf-pill '+(TONE[r.status]||'zf-mut'),r.status));tr.append(s,E('td','zf-nw',r.system),E('td','zf-nw',r.serial),E('td','zf-nw',r.owner),E('td','zf-w',r.what_we_see),E('td','zf-w',r.what_is_needed));return tr}))});
+const srt=()=>{const q=F.q.trim().toLowerCase();let R=S().filter((r)=>!q||(r.system+' '+r.serial+' '+r.mall).toLowerCase().includes(q));
+ if(F.sort==='rate')return q?R:R.filter((r)=>r.sales+r.canceled>=15).sort((a,b)=>b.rate-a.rate);
+ if(F.sort==='gap'){const k=ratio();return R.sort((a,b)=>behind(a,k)-behind(b,k))}return R.sort((a,b)=>b.sales-a.sales)};
+dash.draw('scount',(el)=>{const g=dash.data('signals');el.textContent=g.status==='ok'?per().name+', '+srt().length+' of '+S().length+' systems':'—'});
+dash.draw('srows',(tb)=>{const R=srt();if(!R.length)return tb.replaceChildren(msg('signals',7,'No system matches.'));
+ tb.replaceChildren(...R.map((r)=>{const tr=E('tr');tr.append(E('td','zf-nw',r.system),E('td','zf-nw',r.serial),E('td','',r.country),E('td','zf-num',n(r.sales)),E('td','zf-num',r.change==null?'n/a':sg(r.change)),E('td','zf-num',p0(r.rate)),E('td','zf-num zf-nw',ld(r.last)));return tr}))});
+document.querySelectorAll('[data-zf=q],[data-zf=sort]').forEach((e)=>e.addEventListener(e.dataset.zf==='q'?'input':'change',()=>{F[e.dataset.zf]=e.value;dash.draw('srows');dash.draw('scount')}));
+document.querySelectorAll('[data-ctry]').forEach((b)=>b.addEventListener('click',()=>{F.ctry=b.dataset.ctry;clr();document.querySelectorAll('[data-ctry]').forEach((x)=>x.setAttribute('aria-pressed',String(x===b)));redo();hideSafe()}));
+const COL=['#28a9e0','#ef6729','#fad20c','var(--cds-chart-muted)'];document.querySelectorAll('[data-zfc]').forEach((e)=>{e.style.background=COL[+e.dataset.zfc]});
+const tipper=(el)=>{const t=E('div','zf-tip');t.hidden=true;el.append(t);return{show(ev,s){t.textContent=s;t.hidden=false;const b=el.getBoundingClientRect();t.style.left=Math.max(0,Math.min(ev.clientX-b.left+10,el.clientWidth-t.offsetWidth))+'px';t.style.top=Math.max(0,ev.clientY-b.top-38)+'px'},hide(){t.hidden=true}}};
+const wd=(i)=>d3.utcFormat('%a')(new Date(Date.UTC(2026,11,i)));
+const wait=(el,src)=>{const g=dash.data(src);if(g.status==='ok')return true;el.textContent=g.status==='error'?"This chart didn't load.":'—';return false};
+dash.draw('cdays',(el)=>{if(!wait(el,'daily'))return;const D=rows('daily'),V=d3.range(1,27).map((i)=>[i,d3.sum(D,(r)=>+r['s'+z(i)])]),p=per();el.replaceChildren();const w=el.clientWidth,h=230,m={t:20,r:2,b:22,l:42};
+ const x=d3.scaleBand(V.map((v)=>v[0]),[m.l,w-m.r]).padding(.18),y=d3.scaleLinear([0,d3.max(V,(v)=>v[1])],[h-m.b,m.t]).nice(4),s=d3.select(el).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label','Rentals per day, December 1 to 26. Saturdays are the peaks.'),tip=tipper(el);
+ y.ticks(4).forEach((t)=>{s.append('line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('x',m.l-6).attr('y',y(t)+4).attr('text-anchor','end').text(n(t))});
+ s.selectAll('rect').data(V).join('rect').attr('x',(v)=>x(v[0])).attr('width',x.bandwidth()).attr('y',(v)=>y(v[1])).attr('height',(v)=>y(0)-y(v[1])).attr('rx',2).style('fill',(v)=>v[0]>=p.a&&v[0]<=p.b?'#28a9e0':'var(--cds-chart-muted)').on('pointermove pointerdown',(ev,v)=>tip.show(ev,wd(v[0])+', Dec '+v[0]+' · '+n(v[1])+' rentals')).on('pointerleave',tip.hide);
+ V.filter((v)=>wd(v[0])==='Sat').forEach((v)=>{const c=Math.min(x(v[0])+x.bandwidth()/2,w-20);s.append('text').attr('x',c).attr('y',y(v[1])-5).attr('text-anchor','middle').text(n(v[1]));s.append('text').attr('x',c).attr('y',h-6).attr('text-anchor','middle').text('Sat '+v[0])})});
+dash.draw('ccards',(el)=>{if(!wait(el,'nayax'))return;el.replaceChildren();const p=per(),w=el.clientWidth,K=['Charged','Canceled by the machine','Declined','Other'],keep=F.ctry,G=(keep?[keep]:['US','Canada']);
+ const D=dash.data('nayax').data,get=(c,a,b,L)=>['charged','machine','declined','other'].map((k)=>d3.sum(D.filter((r)=>r.country===c&&(L?L.includes(+r.date.slice(8)):+r.date.slice(8)>=a&&+r.date.slice(8)<=b)),(r)=>+r[k]));
+ const L=[];G.forEach((c)=>{L.push([c+', '+p.dates,get(c,p.a,p.b)]);if(p.before)L.push([c+', the week before',get(c,0,0,p.before)])});
+ const bh=24,gap=32,s=d3.select(el).append('svg').attr('width',w).attr('height',L.length*(bh+gap)).attr('role','img').attr('aria-label','Share of card attempts charged, canceled by the machine, declined or other.'),tip=tipper(el);
+ L.forEach(([t,R],i)=>{const T=d3.sum(R),y=i*(bh+gap)+22;let x=0;s.append('text').attr('x',0).attr('y',y-7).text(t);s.append('text').attr('x',w).attr('y',y-7).attr('text-anchor','end').text((100*R[0]/T).toFixed(1)+'% of '+n(T));
+  R.forEach((v,j)=>{const q=w*v/T;s.append('rect').attr('x',x).attr('y',y).attr('width',Math.max(0,q-1)).attr('height',bh).style('fill',COL[j]).style('opacity',/before/.test(t)?.55:1).on('pointermove pointerdown',(ev)=>tip.show(ev,K[j]+' · '+n(v)+' cards, '+(100*v/T).toFixed(1)+'%')).on('pointerleave',tip.hide);x+=q})})});
+</script>
+
+</body></html>
