@@ -82,6 +82,12 @@
 
 <section class="zf-alert" hidden id="safety" data-zf="safety"><p><b>Safety first.</b> <span data-draw="safename">—</span>. <span data-draw="safedo">—</span>.</p></section>
 
+<section class="zf-two">
+<div class="zf-card" id="chart-days" data-embeddable><h2>Rentals by day</h2><p class="zf-sub">KIOSK. The period you picked is in blue.</p><div class="zf-chart" data-draw="cdays" data-source="daily"></div></div>
+<div class="zf-card" id="chart-cards" data-embeddable><h2>What happened to each card</h2><p class="zf-sub">Nayax, for the period you picked.</p><div class="zf-chart" data-draw="ccards" data-source="nayax"></div>
+<div class="zf-leg"><span><i data-zfc="0"></i>Charged</span><span><i data-zfc="1"></i>Canceled by the machine</span><span><i data-zfc="2"></i>Declined</span><span><i data-zfc="3"></i>Other</span></div></div>
+</section>
+
 <section class="zf-card" id="signal" data-embeddable data-source="signals"><h2>Signal, <span data-draw="pname">—</span></h2><p class="zf-sub">Three ways a system tells you it needs attention. Orange means it isn't on the action list, or it's marked back up and still shows here.</p>
 <div class="zf-three">
 <div><h3>Not selling</h3><p>No KIOSK sale in the last 72 hours, but sold earlier in December. Same list for every period.</p><div data-draw="lsilent"></div></div>
@@ -93,12 +99,6 @@
 <div class="zf-head"><div><h2 id="actions-title">Who needs to act</h2><p class="zf-sub">Where things stood on December 27, whichever period you pick. Not cross referenced against open KIOSK work items.</p></div>
 <div class="zf-own" data-draw="owners" data-source="actions" role="group" aria-label="Owner"></div></div>
 <div><table class="zf-act" data-source="actions" data-row-key="id"><thead><tr><th data-field="status">Status</th><th data-field="system">System</th><th data-field="serial">Serial</th><th data-field="owner">Owner</th><th data-field="what_we_see">What we see</th><th data-field="what_is_needed">What's needed</th></tr></thead><tbody data-draw="arows"></tbody></table></div>
-</section>
-
-<section class="zf-two">
-<div class="zf-card" id="chart-days" data-embeddable><h2>Rentals by day</h2><p class="zf-sub">KIOSK. The period you picked is in blue.</p><div class="zf-chart" data-draw="cdays" data-source="daily"></div></div>
-<div class="zf-card" id="chart-cards" data-embeddable><h2>What happened to each card</h2><p class="zf-sub">Nayax, for the period you picked.</p><div class="zf-chart" data-draw="ccards" data-source="nayax"></div>
-<div class="zf-leg"><span><i data-zfc="0"></i>Charged</span><span><i data-zfc="1"></i>Canceled by the machine</span><span><i data-zfc="2"></i>Declined</span><span><i data-zfc="3"></i>Other</span></div></div>
 </section>
 
 <section class="zf-card" id="systems" data-embeddable>
