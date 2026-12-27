@@ -1,9 +1,6 @@
-# Only these files belong in the repo. Everything else, data included, stays out.
+# Only these files belong here.
 *
 !.gitignore
+!.nojekyll
 !README.md
-!build.py
-!d3.min.js
 !index.html
-!runtime.js
-!zoomaroo.png
