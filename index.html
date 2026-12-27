@@ -134,6 +134,8 @@ const acts=()=>rows('actions'),need=(r)=>!['Watch','Back up'].includes(r.status)
 const S=()=>rows('signals').filter((r)=>r.period===F.p);
 const clr=()=>{F.q='';document.querySelectorAll('[data-zf=q]').forEach((e)=>{e.value=''})};
 const redo=()=>['periods','pname','lsilent','lfall','fallnote','lcancel','owners','arows','cdays','ccards','srows','scount','safename','safedo'].forEach((d)=>dash.draw(d));
+const RANK={Safety:0,'Fix first':1,Down:2,'Went quiet':3,Money:4,Watch:5,'Back up':6};
+const tag=(s)=>{const A=acts().filter((r)=>r.serial===s).sort((a,b)=>RANK[a.status]-RANK[b.status])[0];return A?A.status:null};
 const quiet=(R)=>R.filter((r)=>r.month&&r.last<24&&tag(r.serial)!=='Back up'),like=(R)=>R.filter((r)=>r.like),chg=(R)=>d3.sum(like(R),(r)=>r.now)/d3.sum(like(R),(r)=>r.before),near=(v,w)=>Math.abs(v-1)<.03?'about even with the week before':sg(v-1)+' '+w;
 const card=(a,b)=>{const R=rows('nayax').filter((r)=>{const i=+r.date.slice(8);return i>=a&&i<=b});return['charged','machine','declined','other'].map((k)=>d3.sum(R,(r)=>+r[k]))};
 dash.draw('periods',(el)=>{const all=rows('signals');if(!all.length){el.replaceChildren();return}
@@ -147,8 +149,6 @@ const safe=()=>acts().filter((r)=>r.status==='Safety'),lc=(s)=>s.charAt(0).toLow
 dash.draw('safename',(el)=>{const r=safe()[0];el.textContent=r?r.system+' ('+r.serial+') was '+lc(r.what_we_see):'—'});
 dash.draw('safedo',(el)=>{const r=safe()[0];el.textContent=r?r.owner+', '+lc(r.what_is_needed):'—'});
 const hideSafe=()=>{const g=dash.data('actions');document.querySelectorAll('[data-zf=safety]').forEach((e)=>{e.hidden=g.status!=='ok'||!safe().length});dash.draw('safename');dash.draw('safedo')};dash.onData(hideSafe);
-const RANK={Safety:0,'Fix first':1,Down:2,'Went quiet':3,Money:4,Watch:5,'Back up':6};
-const tag=(s)=>{const A=acts().filter((r)=>r.serial===s).sort((a,b)=>RANK[a.status]-RANK[b.status])[0];return A?A.status:null};
 const find=(r)=>{F.q=r.q||r.serial;document.querySelectorAll('[data-zf=q]').forEach((e)=>{e.value=F.q});dash.draw('srows');dash.draw('scount');document.querySelectorAll('#systems').forEach((e)=>e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: no-preference)').matches?'smooth':'auto'}))};
 const list=(name,pick,big,small,none)=>dash.draw(name,(el)=>{const g=dash.data('signals');if(g.status!=='ok'){el.replaceChildren();return}const R0=pick(S()),R=R0.slice(0,8);
  if(!R.length){el.replaceChildren(E('p','zf-sub',typeof none==='function'?none():none));return}
